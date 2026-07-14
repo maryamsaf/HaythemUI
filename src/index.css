@@ -1,0 +1,109 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand colors from design.md */
+  --red: #FF3C00;
+  --selection-bg: #FF5C25;
+  --selection-fg: #FFFFFF;
+
+  /* Theme colors - Dark-theme optimized */
+  --bg-base: #000000;
+  --bg-surface: #0A0A0A;
+  --bg-card: #121212;
+  --text-primary: #E0E0E4;
+  --text-muted: #8A9490;
+  --border-muted: rgba(200, 194, 191, 0.12); /* Subtle warm border token */
+
+  /* Gradients from design.md */
+  --grad-red: linear-gradient(135deg, #FF6B4D 0%, #FF3C00 50%, #D83200 100%);
+  --grad-red-alt: linear-gradient(135deg, #FF7D5A 0%, #FF3C00 50%, #CC3000 100%);
+  --grad-metal-dark: linear-gradient(180deg, #0A0A0A 0%, #050505 100%);
+  --grad-name: linear-gradient(135deg, #FFFFFF 0%, #FFE0B2 50%, #FFB74D 100%);
+  --grad-metric: linear-gradient(135deg, #FFFFFF 0%, #FFB74D 50%, #FF3C00 100%);
+  --grad-card-text: linear-gradient(135deg, #FFFFFF 0%, #FFE0B2 50%, #FF8C42 100%);
+
+  /* Corner Radius Variables as requested */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 9999px;
+  --radius-full: 50%;
+  
+  /* Font Family */
+  --font-geist: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-geist);
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+/* Custom scrollbars for a premium developer feel */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-sm);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 60, 0, 0.4);
+}
+
+/* Custom styles for gradients and details */
+.bg-gradient-red {
+  background: var(--grad-red);
+}
+.bg-gradient-red-alt {
+  background: var(--grad-red-alt);
+}
+.bg-gradient-metal-dark {
+  background: var(--grad-metal-dark);
+}
+.text-gradient-name {
+  background: var(--grad-name);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-metric {
+  background: var(--grad-metric);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.text-gradient-card {
+  background: var(--grad-card-text);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Custom rounded mapping class helpers */
+.rounded-brand-sm {
+  border-radius: var(--radius-sm);
+}
+.rounded-brand-md {
+  border-radius: var(--radius-md);
+}
+.rounded-brand-pill {
+  border-radius: var(--radius-pill);
+}
+.rounded-brand-full {
+  border-radius: var(--radius-full);
+}
